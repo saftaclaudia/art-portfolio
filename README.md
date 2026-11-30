@@ -51,6 +51,7 @@ Live site: https://art-portfolio-smoky.vercel.app
 - Commissions page explaining how custom work is ordered (idea, quote, sketch approval, painting and delivery), with a starting price and typical turnaround
 - Contact form with an inquiry type (general question, order question, commission request); the Commissions page links to it with "Commission request" already selected
 - Checkout and contact fields work with browser autofill and screen readers
+- Spam protection on the contact and order forms, without a captcha: a hidden field that only bots fill in (they get a fake "sent" and nothing is emailed), and a check that the form wasn't sent within 3 seconds of opening the page (a person that fast is asked to press again, so a real message is never lost)
 - A "Page not found" page for unknown addresses, with a link back to the gallery
 - After a new deploy, a visitor who still has the old version open gets the new one with a single automatic reload instead of a blank page
 - SEO: per-page meta tags (title, description, Open Graph), `Product` structured data (JSON-LD) with price and availability on every artwork page, `robots.txt`, and `sitemap.xml`
