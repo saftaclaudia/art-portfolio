@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import ProductInfo from "../components/ProductInfo";
 import SimilarArtworks from "../components/SimilarArtworks";
 import ArtworkPager from "../components/ArtworkPager";
+import Thumb from "../components/Thumb";
 import { SELL_PRINTS, SITE_URL } from "../config";
 import { CURRENCY, formatPrice } from "../utils/price";
 
@@ -397,7 +398,7 @@ export default function ProductPage() {
                         : "border-transparent opacity-60 hover:opacity-100"
                     }`}
                   >
-                    <img
+                    <Thumb
                       src={url}
                       alt=""
                       className="w-full h-full object-cover"

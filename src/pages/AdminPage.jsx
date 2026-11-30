@@ -18,6 +18,8 @@ import { GripVertical } from "lucide-react";
 import { supabase } from "../supabaseClient";
 import { useAuth } from "../context/useAuth";
 import { euro } from "../utils/price";
+import { createMissingThumbnails } from "../utils/thumbnails";
+import Thumb from "../components/Thumb";
 
 const MEDIUM_ORDER = ["watercolor", "digital", "acrylic"];
 const MEDIUM_LABELS = {
@@ -49,7 +51,7 @@ function SortableArtworkCard({ artwork, onDelete }) {
       className="bg-white rounded-2xl shadow-sm overflow-hidden flex flex-col"
     >
       <div className="relative bg-sand flex items-center justify-center h-64">
-        <img
+        <Thumb
           src={artwork.image_url}
           alt={artwork.title}
           className="max-w-full max-h-full object-contain"
@@ -106,6 +108,8 @@ export default function AdminPage() {
   const [artworks, setArtworks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [thumbStatus, setThumbStatus] = useState("");
+  const [makingThumbs, setMakingThumbs] = useState(false);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
@@ -129,6 +133,27 @@ export default function AdminPage() {
       setArtworks(data ?? []);
     }
     setLoading(false);
+  }
+
+  // For artworks uploaded before thumbnails existed. Safe to run again:
+  // images that already have a thumbnail are skipped.
+  async function handleCreateThumbnails() {
+    setMakingThumbs(true);
+    const urls = artworks.flatMap((a) => [
+      a.image_url,
+      ...(Array.isArray(a.images) ? a.images : []),
+    ]);
+    const result = await createMissingThumbnails(urls, (done, total) =>
+      setThumbStatus(`Creating small images: ${done} / ${total}`),
+    );
+    setThumbStatus(
+      `Small images: ${result.created} created, ${result.existing} already there` +
+        (result.failed
+          ? `, ${result.failed} failed (press again to retry). Error: ${result.lastError}`
+          : "") +
+        ".",
+    );
+    setMakingThumbs(false);
   }
 
   async function handleDelete(id, title) {
@@ -250,6 +275,21 @@ export default function AdminPage() {
           {error}
         </p>
       )}
+
+      <div className="mb-8 flex flex-wrap items-center gap-3 text-sm">
+        <button
+          type="button"
+          onClick={handleCreateThumbnails}
+          disabled={makingThumbs || artworks.length === 0}
+          className="rounded-full bg-ink/10 px-4 py-2 font-medium text-ink hover:bg-ink/20 transition-colors disabled:opacity-60"
+        >
+          {makingThumbs ? "Working..." : "Create missing small images"}
+        </button>
+        <span aria-live="polite" className="text-ink/75">
+          {thumbStatus ||
+            "Makes the gallery load faster. New uploads get them automatically."}
+        </span>
+      </div>
 
       {loading && <p className="text-ink/75">Loading...</p>}
 
