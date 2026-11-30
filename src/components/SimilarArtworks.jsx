@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
 import { Link } from "react-router-dom";
+import Thumb from "./Thumb";
 
 const COLUMNS = "id, title, slug, image_url, medium";
 const MAX_ITEMS = 4;
@@ -69,7 +70,7 @@ export default function SimilarArtworks({ artworkId, medium }) {
         {visible.map((a) => (
           <Link key={a.id} to={`/gallery/${a.slug}`} className="group block">
             <div className="aspect-[4/3] overflow-hidden rounded-xl bg-sand">
-              <img
+              <Thumb
                 src={a.image_url}
                 alt={a.title}
                 loading="lazy"

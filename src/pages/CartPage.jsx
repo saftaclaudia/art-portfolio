@@ -3,6 +3,7 @@ import { useCart } from "../context/useCart";
 import { Trash2 } from "lucide-react";
 import { euro, formatPrice } from "../utils/price";
 import { Helmet } from "react-helmet-async";
+import Thumb from "../components/Thumb";
 
 export default function CartPage() {
   const { items, removeFromCart, total } = useCart();
@@ -48,7 +49,7 @@ export default function CartPage() {
             className="flex items-center gap-4 bg-white rounded-2xl px-4 shadow-sm"
           >
             <div className="w-20 h-20 rounded-xl overflow-hidden bg-sand flex-shrink-0">
-              <img
+              <Thumb
                 src={item.image_url}
                 alt={item.title}
                 className="w-full h-full object-cover"

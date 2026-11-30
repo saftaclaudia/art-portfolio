@@ -59,6 +59,7 @@ Live site: https://art-portfolio-smoky.vercel.app
 
 - Login-protected panel with password reset and an account page (display name, change password)
 - Add, edit, and delete artworks, with multi-image upload (images are resized in the browser before upload)
+- Every uploaded image also gets a small copy (max 800 px, WebP) in `thumbs/` in the bucket. The gallery, suggestions, cart and admin list load these small copies, so the gallery downloads about 2.4 MB instead of about 21 MB. If a small copy is missing, the full image is shown instead. A "Create missing small images" button in the admin makes them for older uploads
 - Up to three print sizes per artwork, a size field, a story, and a one-per-line "details" list
 - Artworks grouped by medium, with drag-and-drop reordering within each group
 - Admin pages are code-split, so public visitors never download the admin code
@@ -74,7 +75,7 @@ src/
 ├── components/   Gallery, ProductInfo, SimilarArtworks, ArtworkPager, ProtectedRoute, ScrollToTop…
 ├── pages/        ProductPage, CartPage, CheckoutPage, OrderConfirmedPage, About, Commissions, Contact, Admin* pages…
 ├── context/      Cart and Auth providers, with custom hooks (useCart, useAuth)
-├── utils/        price.js: euro formatting and the currency code used everywhere
+├── utils/        price.js (euro formatting), images.js and thumbnails.js (small gallery images)
 ├── config.js     Shop feature flags and site URL
 └── supabaseClient.js
 scripts/          Build-time sitemap and link-preview generation

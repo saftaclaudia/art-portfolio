@@ -6,6 +6,7 @@ import { supabase } from "../supabaseClient";
 import { Helmet } from "react-helmet-async";
 import { SELL_PRINTS } from "../config";
 import { euro, formatPrice } from "../utils/price";
+import Thumb from "./Thumb";
 
 const FILTERS = [
   { key: "all", label: "All" },
@@ -57,7 +58,7 @@ function ArtworkCardImage({ artwork }) {
 
   return (
     <div className="relative aspect-square w-full overflow-hidden bg-sand">
-      <img
+      <Thumb
         src={allImages[index]}
         alt={artwork.title}
         loading="lazy"

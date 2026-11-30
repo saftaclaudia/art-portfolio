@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../supabaseClient";
+import { uploadThumbnail } from "../utils/thumbnails";
 
 const MEDIUMS = ["watercolor", "acrylic", "digital"];
 const MAX_IMAGE_DIMENSION = 2000;
@@ -21,10 +22,7 @@ function slugify(text) {
 
 // Returns the base slug, or base-2, base-3... if another artwork already uses it
 async function findFreeSlug(base, ownId) {
-  let query = supabase
-    .from("artworks")
-    .select("slug")
-    .like("slug", `${base}%`);
+  let query = supabase.from("artworks").select("slug").like("slug", `${base}%`);
   if (ownId) query = query.neq("id", ownId);
   const { data, error } = await query;
   if (error) throw error;
@@ -34,6 +32,16 @@ async function findFreeSlug(base, ownId) {
   let n = 2;
   while (taken.has(`${base}-${n}`)) n++;
   return `${base}-${n}`;
+}
+
+// The site falls back to the full image when a thumbnail is missing, so a
+// failed thumbnail must not stop the save (the admin button can redo it)
+async function tryUploadThumbnail(fileName, file) {
+  try {
+    await uploadThumbnail(fileName, file);
+  } catch (err) {
+    console.error("Thumbnail upload failed:", fileName, err);
+  }
 }
 
 function resizeImageFile(file) {
@@ -206,6 +214,8 @@ export default function AdminArtworkForm() {
         return;
       }
 
+      await tryUploadThumbnail(fileName, resizedFile);
+
       const { data: publicUrlData } = supabase.storage
         .from("artworks")
         .getPublicUrl(fileName);
@@ -225,6 +235,7 @@ export default function AdminArtworkForm() {
         .upload(fileName, resizedFile);
 
       if (!uploadError) {
+        await tryUploadThumbnail(fileName, resizedFile);
         const { data: publicUrlData } = supabase.storage
           .from("artworks")
           .getPublicUrl(fileName);
@@ -273,7 +284,11 @@ export default function AdminArtworkForm() {
     // .select() returns the saved row, so a save blocked by permissions
     // (which Supabase reports as "0 rows", not as an error) is caught too
     const { data: savedRows, error: saveError } = isEditing
-      ? await supabase.from("artworks").update(payload).eq("id", id).select("id")
+      ? await supabase
+          .from("artworks")
+          .update(payload)
+          .eq("id", id)
+          .select("id")
       : await supabase.from("artworks").insert(payload).select("id");
 
     if (saveError || !savedRows?.length) {
