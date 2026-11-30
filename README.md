@@ -127,10 +127,12 @@ Images are stored in a public Supabase Storage bucket.
 
 - Orders are placed by email request, with no online payment. Shipping and framing costs are confirmed manually by email before payment, so they are not included in the cart total.
 - Cart prices are stored in the browser. A payment-enabled version would recompute prices on the server at checkout.
-- `sitemap.xml` is generated at build time (`scripts/generate-sitemap.js`) with one entry per artwork, so a new artwork appears in it only after the next deploy. If Supabase can't be reached during the build, the static `public/sitemap.xml` (fixed pages only) is used instead.
-- Link previews (Facebook, WhatsApp, etc.) don't run JavaScript, so `scripts/prerender-meta.js` writes a copy of the page for Gallery, About, Commissions, Contact and every artwork at build time, with that page's title, description and image in the HTML. Vercel serves them through `cleanUrls` in `vercel.json`. Like the sitemap, a new artwork gets its own preview only after the next deploy; until then it shows the home page preview.
+- `sitemap.xml` is generated at build time (`scripts/generate-sitemap.js`) with one entry per artwork. If Supabase can't be reached during the build, the static `public/sitemap.xml` (fixed pages only) is used instead.
+- Link previews (Facebook, WhatsApp, etc.) don't run JavaScript, so `scripts/prerender-meta.js` writes a copy of the page for Gallery, About, Commissions, Contact and every artwork at build time, with that page's title, description and image in the HTML. Vercel serves them through `cleanUrls` in `vercel.json`. A new artwork shows the home page preview until the automatic rebuild (see Deployment) has finished, about a minute.
 - Structured data is injected by JavaScript in the browser (the site is a client-rendered single-page app), so search engines may not always use it for rich results. Server-side rendering or pre-rendering would make it reliable.
 
 ## 🚀 Deployment
 
 The site is deployed on Vercel, connected to this repo: every push to `main` triggers an automatic redeploy. SPA routing is handled via `vercel.json` rewrites. Environment variables are set in the Vercel project settings, and changing one requires a redeploy.
+
+The site also rebuilds itself when artworks change, so the sitemap and the link previews stay up to date. A Postgres trigger on the `artworks` table calls a Vercel Deploy Hook (through the `pg_net` extension) when an artwork is added or deleted, or when its slug, title, description, main image or medium changes. Reordering artworks does not trigger a rebuild. The hook URL is kept only in the database function `public.redeploy_site()`, not in this repo; to change it, create a new hook in Vercel (Settings → Git → Deploy Hooks) and update the URL in that function.
