@@ -1,5 +1,5 @@
 import { useState } from "react";
-import emailjs from "@emailjs/browser";
+import { sendEmail } from "../utils/email";
 import { Helmet } from "react-helmet-async";
 import { useSearchParams } from "react-router-dom";
 import { TOO_FAST_MESSAGE, useSpamGuard } from "../utils/useSpamGuard";
@@ -48,13 +48,24 @@ function Contact() {
     setSuccess(false);
     setError(false);
 
-    emailjs
-      .send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        form,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-      )
+    sendEmail({
+      ...form,
+      subject: `${form.inquiry_type} from ${form.name}`,
+      message: [
+        `NEW MESSAGE from ${form.name}`,
+        `Type: ${form.inquiry_type}`,
+        `Email: ${form.email}`,
+        "",
+        form.message,
+      ].join("\n"),
+      replySubject: "Thanks for your message",
+      replyLines: [
+        "Thank you for getting in touch! I've received your message and will reply within 1–2 days.",
+        "",
+        "YOUR MESSAGE",
+        form.message,
+      ],
+    })
       .then(() => {
         setSuccess(true);
         setError(false);

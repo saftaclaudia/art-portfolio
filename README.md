@@ -47,7 +47,7 @@ Live site: https://art-portfolio-smoky.vercel.app
   - Delivery, returns, and materials information that adapts to what is actually for sale (physical vs. digital)
   - "You may also like" suggestions and Previous / Next navigation between artworks
 - Shopping cart persisted in local storage; originals are one of a kind and cannot be added twice
-- The buyer gets a confirmation email with their order and shipping address right after ordering
+- Visitors get a confirmation email right after sending: buyers with their order and shipping address, contact messages with a copy of the message
 - Checkout by email request: the order email lists each item with its variant, quantity, and subtotal, plus the shipping address, country, and a notes field (framing, signature, gift message)
 - Commissions page explaining how custom work is ordered (idea, quote, sketch approval, painting and delivery), with a starting price and typical turnaround
 - Contact form with an inquiry type (general question, order question, commission request); the Commissions page links to it with "Commission request" already selected
@@ -98,11 +98,15 @@ VITE_SUPABASE_URL=...
 VITE_SUPABASE_ANON_KEY=...
 VITE_EMAILJS_SERVICE_ID=...
 VITE_EMAILJS_TEMPLATE_ID=...
-VITE_EMAILJS_ORDER_TEMPLATE_ID=...
 VITE_EMAILJS_PUBLIC_KEY=...
 ```
 
-`VITE_EMAILJS_TEMPLATE_ID` is the EmailJS template used by the contact form, and `VITE_EMAILJS_ORDER_TEMPLATE_ID` is the one used for order emails. The contact template receives `{{name}}`, `{{email}}`, `{{inquiry_type}}` and `{{message}}`. The order template receives `{{name}}`, `{{email}}`, `{{message}}` (the full order text, for the artist) and `{{order_summary}}` (items, total and shipping address, worded for the buyer). The buyer's confirmation email is an EmailJS **Auto-Reply** on the order template: a second template sent to `{{email}}` that uses `{{name}}` and `{{order_summary}}`.
+The free EmailJS plan allows two templates, so both are generic and the site writes the text (`src/utils/email.js`):
+
+- `VITE_EMAILJS_TEMPLATE_ID`: the email to the artist, for contact messages and orders. Subject `{{subject}}`, content `{{message}}`, Reply-To `{{email}}`.
+- Its **Auto-Reply** template: the email to the visitor (order confirmation, or a "thanks for your message" with a copy of it). To Email `{{email}}`, subject `{{reply_subject}}`, content `{{reply_message}}`.
+
+`{{name}}`, `{{email}}`, `{{inquiry_type}}` (contact) and `{{order_summary}}` (orders) are sent too.
 
 **3. Run the dev server**
 
