@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import emailjs from "@emailjs/browser";
+import { sendEmail } from "../utils/email";
 import { useCart } from "../context/useCart";
 import { euro, formatPrice } from "../utils/price";
 import { Helmet } from "react-helmet-async";
@@ -104,18 +104,22 @@ export default function CheckoutPage() {
       notes,
     ].join("\n");
 
-    emailjs
-      .send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_ORDER_TEMPLATE_ID,
-        {
-          name: form.name,
-          email: form.email,
-          message,
-          order_summary: orderSummary,
-        },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-      )
+    sendEmail({
+      name: form.name,
+      email: form.email,
+      subject: `NEW ORDER from ${form.name}`,
+      message,
+      replySubject: `Thank you for your order, ${form.name}!`,
+      replyLines: [
+        "Thank you for your order! I've received it and will get back to you within 1–2 days to confirm availability and the final total, including shipping.",
+        "",
+        orderSummary,
+        "",
+        "You don't need to pay anything yet: I'll email you the exact total and the payment details first.",
+        "",
+        "If you have any questions, just reply to this email.",
+      ],
+    })
       .then(() => {
         clearCart();
         navigate("/order-confirmed");
