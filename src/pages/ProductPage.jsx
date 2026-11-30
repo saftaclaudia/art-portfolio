@@ -8,6 +8,7 @@ import ProductInfo from "../components/ProductInfo";
 import SimilarArtworks from "../components/SimilarArtworks";
 import ArtworkPager from "../components/ArtworkPager";
 import Thumb from "../components/Thumb";
+import { thumbUrl } from "../utils/images";
 import { SELL_PRINTS, SITE_URL } from "../config";
 import { CURRENCY, formatPrice } from "../utils/price";
 
@@ -100,6 +101,32 @@ export default function ProductPage() {
     return [artwork.image_url, ...extra];
   }, [artwork]);
 
+  // Shape of the main image (width / height). The image frame keeps this
+  // shape for every photo of the artwork, so it doesn't jump in size when
+  // the visitor switches images. Read from the small copy, which loads fast.
+  const [frame, setFrame] = useState({ url: null, ratio: 1 });
+  const mainUrl = artwork?.image_url;
+  useEffect(() => {
+    if (!mainUrl) return;
+    let cancelled = false;
+    const done = (ratio) => {
+      if (!cancelled) setFrame({ url: mainUrl, ratio });
+    };
+    const img = new Image();
+    img.onload = () =>
+      done(Math.min(2, Math.max(0.5, img.naturalWidth / img.naturalHeight)));
+    // Small copy missing: try the full image, and if that fails use a square
+    img.onerror = () => {
+      if (img.src !== mainUrl) img.src = mainUrl;
+      else done(1);
+    };
+    img.src = thumbUrl(mainUrl);
+    return () => {
+      cancelled = true;
+    };
+  }, [mainUrl]);
+  const frameRatio = frame.url === mainUrl ? frame.ratio : null;
+
   const goPrev = () =>
     setActiveIndex((i) => (i - 1 + allImages.length) % allImages.length);
   const goNext = () => setActiveIndex((i) => (i + 1) % allImages.length);
@@ -189,7 +216,8 @@ export default function ProductPage() {
     setFramed(false);
   }
 
-  if (loading) {
+  // Wait for the frame shape too, so the page appears once, at its final size
+  if (loading || (artwork && frameRatio === null)) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-20 animate-pulse">
         <div className="aspect-[4/3] w-full max-w-xl mx-auto rounded-2xl bg-sand" />
@@ -347,17 +375,22 @@ export default function ProductPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
           <div className="min-w-0">
             {/* Main image */}
-            <div className="relative w-fit max-w-full mx-auto bg-sand rounded-2xl overflow-hidden p-3 md:p-4">
+            {/* Fixed frame: the main image's shape, as wide as the column
+                allows but at most 60% (70% on desktop) of the screen height */}
+            <div
+              style={{ "--ratio": frameRatio }}
+              className="relative mx-auto aspect-[var(--ratio)] w-[min(100%,calc(60vh*var(--ratio)))] md:w-[min(100%,calc(70vh*var(--ratio)))] bg-sand rounded-2xl overflow-hidden p-3 md:p-4"
+            >
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
                 aria-label="View image full screen"
-                className="block cursor-zoom-in"
+                className="block w-full h-full cursor-zoom-in"
               >
                 <img
                   src={allImages[activeIndex]}
                   alt={artwork.title}
-                  className="block w-auto h-auto max-w-full max-h-[60vh] md:max-h-[70vh] rounded-lg"
+                  className="block w-full h-full object-contain"
                 />
               </button>
 

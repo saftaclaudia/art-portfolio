@@ -40,7 +40,7 @@ Live site: https://art-portfolio-smoky.vercel.app
 - Uniform square gallery cards showing title, price, medium, and size; the price adapts to availability (`€50` or `Sold`, and `Prints from €25` when print sales are on)
 - Each card is a single accessible link that opens the artwork, with a swipeable image carousel inside
 - Product pages with shareable URLs:
-  - Main image that fits any artwork shape without empty bands, thumbnails, and a full-screen lightbox with keyboard controls
+  - Main image in a frame shaped like the artwork's main photo, so it keeps the same size when switching photos (other shapes get a sand-colored mat), thumbnails, and a full-screen lightbox with keyboard controls
   - Clear text hierarchy: title, price, story (split into paragraphs), and a short details list
   - Options for the original, an optional frame, and (when print sales are on) print sizes with a quantity selector
   - Digital works are sold as a "Digital Master File" (no frame option)
