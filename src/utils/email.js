@@ -1,5 +1,4 @@
 import emailjs from "@emailjs/browser";
-import { SITE_URL } from "../config";
 
 // The free EmailJS plan allows 2 templates, so both are generic and the
 // site writes the text:
@@ -10,7 +9,9 @@ import { SITE_URL } from "../config";
 //    {{reply_subject}} and {{reply_message}}.
 // {{name}}, {{email}} and any extra fields are sent too.
 
-const SIGNATURE = ["", "Warm wishes,", "Claudia", "Art by Claudia", SITE_URL];
+// No link to the site: free *.vercel.app addresses are often used for
+// phishing, so a link to one sends the reply to spam (seen with Yahoo)
+const SIGNATURE = ["", "Warm wishes,", "Claudia", "Art by Claudia"];
 
 export function sendEmail({
   name,
