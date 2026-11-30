@@ -62,31 +62,58 @@ export default function CheckoutPage() {
       })
       .join("\n");
 
+    const extras = `shipping${hasFraming ? " and framing" : ""}`;
+    const address = [
+      form.name,
+      form.address,
+      `${form.postalCode} ${form.city}`,
+      form.country,
+    ];
+    const notes = form.notes.trim() || "(none)";
+
+    // For Claudia: everything needed to prepare the order
     const message = [
       `NEW ORDER from ${form.name}`,
       "",
       "ITEMS",
       orderLines,
       "",
-      `Items total: ${euro(total)} (shipping${hasFraming ? " and framing" : ""} not included)`,
+      `Items total: ${euro(total)} (${extras} not included)`,
       "",
       "SHIP TO",
-      form.name,
-      form.address,
-      `${form.postalCode} ${form.city}`,
-      form.country,
+      ...address,
       `Phone: ${form.phone}`,
       `Email: ${form.email}`,
       "",
       "NOTES",
-      form.notes.trim() || "(none)",
+      notes,
+    ].join("\n");
+
+    // For the buyer: the confirmation email (EmailJS auto-reply template)
+    const orderSummary = [
+      "YOUR ORDER",
+      orderLines,
+      "",
+      `Items total: ${euro(total)}`,
+      `The ${extras} cost is not included yet: I'll email you the exact total before you pay.`,
+      "",
+      "SHIPPING TO",
+      ...address,
+      "",
+      "YOUR NOTES",
+      notes,
     ].join("\n");
 
     emailjs
       .send(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_ORDER_TEMPLATE_ID,
-        { name: form.name, email: form.email, message },
+        {
+          name: form.name,
+          email: form.email,
+          message,
+          order_summary: orderSummary,
+        },
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
       )
       .then(() => {
