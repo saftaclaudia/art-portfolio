@@ -2,6 +2,8 @@ import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { Helmet } from "react-helmet-async";
 import { useSearchParams } from "react-router-dom";
+import { TOO_FAST_MESSAGE, useSpamGuard } from "../utils/useSpamGuard";
+import SpamTrap from "../components/SpamTrap";
 
 function Contact() {
   const [searchParams] = useSearchParams();
@@ -19,6 +21,8 @@ function Contact() {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState(false);
   const [sending, setSending] = useState(false);
+  const { trapProps, checkSpam } = useSpamGuard();
+  const [notice, setNotice] = useState("");
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -26,6 +30,20 @@ function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    setNotice("");
+    const spam = checkSpam();
+    if (spam === "too-fast") {
+      setNotice(TOO_FAST_MESSAGE);
+      return;
+    }
+    // Spam bot: show "sent" without sending anything
+    if (spam === "spam") {
+      setSuccess(true);
+      setError(false);
+      return;
+    }
+
     setSending(true);
     setSuccess(false);
     setError(false);
@@ -76,6 +94,7 @@ function Contact() {
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-5 text-left">
+            <SpamTrap {...trapProps} />
             <input
               name="name"
               type="text"
@@ -134,6 +153,7 @@ function Contact() {
                 Message sent successfully. Thank you
               </p>
             )}
+            {notice && <p className="text-ink/75 text-sm">{notice}</p>}
             {error && (
               <p className="text-clay text-sm">
                 Something went wrong. Please try again.

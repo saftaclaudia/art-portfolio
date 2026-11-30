@@ -4,6 +4,8 @@ import emailjs from "@emailjs/browser";
 import { useCart } from "../context/useCart";
 import { euro, formatPrice } from "../utils/price";
 import { Helmet } from "react-helmet-async";
+import { TOO_FAST_MESSAGE, useSpamGuard } from "../utils/useSpamGuard";
+import SpamTrap from "../components/SpamTrap";
 
 export default function CheckoutPage() {
   const { items, total, clearCart } = useCart();
@@ -23,6 +25,8 @@ export default function CheckoutPage() {
 
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
+  const { trapProps, checkSpam } = useSpamGuard();
+  const [notice, setNotice] = useState("");
 
   const handleChanges = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -30,6 +34,19 @@ export default function CheckoutPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    setNotice("");
+    const spam = checkSpam();
+    if (spam === "too-fast") {
+      setNotice(TOO_FAST_MESSAGE);
+      return;
+    }
+    // Spam bot: show the confirmation without sending anything
+    if (spam === "spam") {
+      navigate("/order-confirmed");
+      return;
+    }
+
     setSending(true);
     setError(false);
 
@@ -120,6 +137,7 @@ export default function CheckoutPage() {
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-5">
+        <SpamTrap {...trapProps} />
         <input
           name="name"
           type="text"
@@ -223,6 +241,9 @@ export default function CheckoutPage() {
         >
           {sending ? "Placing order..." : "Place Order"}
         </button>
+        {notice && (
+          <p className="text-ink/75 text-sm text-center">{notice}</p>
+        )}
         {error && (
           <p className="text-clay text-sm text-center">
             Something went wrong. Please try again.
