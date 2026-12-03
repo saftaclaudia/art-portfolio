@@ -24,7 +24,7 @@ function Header() {
     <header className=" sticky top-0 z-50 flex justify-between items-center px-6 md:px-10 py-4 border-b border-blush/60 bg-cream/85 backdrop-blur-md">
       <NavLink
         to="/"
-        className="flex items-center gap-2 font-accent text-2xl md:text-3xl text-clay hover:text-coralText transition-colors"
+        className="flex items-center gap-2 font-accent text-2xl md:text-3xl text-ink hover:text-tealText transition-colors"
       >
         <img
           src={logo}

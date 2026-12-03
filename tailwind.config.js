@@ -4,21 +4,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: "#FDF9F4",
-        sand: "#F5EDE3",
-        // Borders and soft fills: neutral cream-grey, so the teal stays the accent
-        blush: "#E6DFD7",
-        // Terracotta: handwritten titles, prices, the "Art by Claudia" name
-        coralText: "#C44C26",
-        // Teal from the logo. "teal" is the exact logo color, for decoration
-        // and focus rings only (too light for text). tealText (5.1:1 on cream,
-        // 5.4:1 with white text) is for buttons and links, tealDark for hover.
-        teal: "#68AAB9",
-        tealText: "#2F7383",
-        tealDark: "#255E6B",
-        sage: "#667D54",
-        clay: "#A66045",
-        ink: "#4A4038",
+        // Modern, warm palette: white background, warm greys, one soft light-blue turquoise accent.
+        // Page background
+        cream: "#FFFFFF",
+        // Warm light grey fill: image frames, placeholders, soft sections
+        sand: "#F6F4F1",
+        // Borders and soft fills
+        blush: "#E8E4DF",
+        // Handwritten titles and prices, in turquoise (the accent)
+        coralText: "#256F87",
+        // Soft light-blue turquoise, the same hue as the logo. "teal" is for decoration and focus
+        // rings only (too light for text). tealText (5.7:1 on white, also
+        // with white text) is for buttons and links, tealDark for hover.
+        teal: "#6AB4CC",
+        tealText: "#256F87",
+        tealDark: "#1A576B",
+        // Success and status labels (5:1 on white)
+        sage: "#3D7A4E",
+        // Errors (6.2:1 on white)
+        clay: "#B0352B",
+        // Main text: warm charcoal
+        ink: "#2B2724",
       },
       fontFamily: {
         display: ["Fraunces", "serif"],
