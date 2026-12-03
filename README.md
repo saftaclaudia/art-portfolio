@@ -112,6 +112,8 @@ The free EmailJS plan allows two templates, so both are generic and the site wri
 
 `{{name}}`, `{{email}}`, `{{inquiry_type}}` (contact) and `{{order_summary}}` (orders) are sent too.
 
+The reply is signed with the site address (`SITE_URL` from `src/config.js`) as plain text. Don't use a `*.vercel.app` address there: Yahoo sent replies linking to one to spam.
+
 **3. Run the dev server**
 
 ```bash
