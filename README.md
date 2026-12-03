@@ -20,13 +20,17 @@ A personal art portfolio and online shop for original watercolor, acrylic, and d
 
 ## Screenshots
 
-|                   Home                   |                        Gallery                         |
-| :--------------------------------------: | :----------------------------------------------------: |
-| ![Home page](docs/screenshots/home.webp) | ![Gallery with filters](docs/screenshots/gallery.webp) |
+|                   Home                   |                        Gallery                        |
+| :--------------------------------------: | :---------------------------------------------------: |
+| ![Home page](docs/screenshots/home.webp) | ![Gallery of artworks](docs/screenshots/gallery.webp) |
 
 |                              Product page                               |                          Cart                          |
 | :---------------------------------------------------------------------: | :----------------------------------------------------: |
 | ![Product page with details and options](docs/screenshots/product.webp) | ![Cart with order summary](docs/screenshots/cart.webp) |
+
+|                          Commissions                          |
+| :-----------------------------------------------------------: |
+| ![Custom commissions page](docs/screenshots/commissions.webp) |
 
 Live site: https://claudiapopescuart.com
 
