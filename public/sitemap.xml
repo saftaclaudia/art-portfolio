@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://art-portfolio-smoky.vercel.app/</loc>
+    <loc>https://claudiapopescuart.com/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://art-portfolio-smoky.vercel.app/gallery</loc>
+    <loc>https://claudiapopescuart.com/gallery</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://art-portfolio-smoky.vercel.app/about</loc>
+    <loc>https://claudiapopescuart.com/about</loc>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://art-portfolio-smoky.vercel.app/commissions</loc>
+    <loc>https://claudiapopescuart.com/commissions</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://art-portfolio-smoky.vercel.app/contact</loc>
+    <loc>https://claudiapopescuart.com/contact</loc>
     <priority>0.5</priority>
   </url>
 </urlset>
