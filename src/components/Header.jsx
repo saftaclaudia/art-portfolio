@@ -21,7 +21,7 @@ function Header() {
     `hover:text-tealText transition-colors ${isActive ? "text-tealText" : "text-ink/80"}`;
 
   return (
-    <header className=" sticky top-0 z-50 flex justify-between items-center px-6 md:px-10 py-4 border-b border-blush/60 bg-cream/85 backdrop-blur-md">
+    <header className=" sticky top-0 z-50 flex justify-between items-center px-6 md:px-10 py-4 border-b border-line/60 bg-page/85 backdrop-blur-md">
       <NavLink
         to="/"
         className="flex items-center gap-2 font-accent text-2xl md:text-3xl text-ink hover:text-tealText transition-colors"
@@ -80,7 +80,7 @@ function Header() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -20, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 w-full bg-cream border-b border-blush/60 shadow-sm p-6 flex flex-col space-y-5 text-ink md:hidden z-50"
+            className="absolute top-full left-0 w-full bg-page border-b border-line/60 shadow-sm p-6 flex flex-col space-y-5 text-ink md:hidden z-50"
           >
             {navItems.map((item) => (
               <NavLink

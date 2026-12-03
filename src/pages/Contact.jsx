@@ -94,7 +94,7 @@ function Contact() {
       </Helmet>
       <section id="contact" className="pt-20 pb-16 px-4">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="font-accent text-xl text-coralText mb-1">
+          <p className="font-accent text-xl text-accent mb-1">
             let&rsquo;s talk
           </p>
           <h1 className="text-3xl md:text-4xl font-display font-medium text-ink mb-4">
@@ -115,7 +115,7 @@ function Contact() {
               autoComplete="name"
               placeholder="Your name"
               required
-              className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+              className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
             />
 
             <input
@@ -127,14 +127,14 @@ function Contact() {
               autoComplete="email"
               placeholder="Your email"
               required
-              className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+              className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
             />
             <select
               name="inquiry_type"
               aria-label="Type of inquiry"
               value={form.inquiry_type}
               onChange={handleChange}
-              className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+              className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
             >
               <option>General question</option>
               <option>Order question</option>
@@ -149,7 +149,7 @@ function Contact() {
               aria-label="Your message"
               placeholder="Your message"
               required
-              className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+              className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
             />
 
             <button
@@ -160,13 +160,13 @@ function Contact() {
               {sending ? "Sending..." : "Send Message"}
             </button>
             {success && (
-              <p className="text-sage text-sm">
+              <p className="text-success text-sm">
                 Message sent successfully. Thank you
               </p>
             )}
             {notice && <p className="text-ink/75 text-sm">{notice}</p>}
             {error && (
-              <p className="text-clay text-sm">
+              <p className="text-danger text-sm">
                 Something went wrong. Please try again.
               </p>
             )}

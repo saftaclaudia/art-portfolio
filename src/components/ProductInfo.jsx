@@ -107,11 +107,11 @@ export default function ProductInfo({ medium, hasOriginal, hasPrints }) {
   const sections = buildSections({ medium, hasOriginal, hasPrints });
 
   return (
-    <div className="mt-14 max-w-3xl mx-auto border-t border-blush/70">
+    <div className="mt-14 max-w-3xl mx-auto border-t border-line/70">
       {sections.map((section) => (
         <details
           key={section.title}
-          className="group border-b border-blush/70 py-4"
+          className="group border-b border-line/70 py-4"
         >
           <summary className="flex cursor-pointer list-none items-center justify-between font-medium text-ink [&::-webkit-details-marker]:hidden">
             {section.title}

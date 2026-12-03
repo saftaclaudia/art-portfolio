@@ -57,7 +57,7 @@ function ArtworkCardImage({ artwork }) {
     "absolute top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-ink/70 text-white ring-1 ring-white/60 shadow-md flex items-center justify-center transition-colors hover:bg-ink/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal";
 
   return (
-    <div className="relative aspect-square w-full overflow-hidden bg-sand">
+    <div className="relative aspect-square w-full overflow-hidden bg-mist">
       <Thumb
         src={allImages[index]}
         alt={artwork.title}
@@ -141,10 +141,10 @@ export default function Gallery() {
         />
       </Helmet>
 
-      <section id="gallery" className="bg-cream px-4 py-20 sm:px-8">
+      <section id="gallery" className="bg-page px-4 py-20 sm:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-4">
-            <p className="font-accent text-xl text-coralText mb-1">
+            <p className="font-accent text-xl text-accent mb-1">
               my artworks
             </p>
             <h1 className="text-3xl md:text-4xl font-display font-medium text-ink">
@@ -164,7 +164,7 @@ export default function Gallery() {
                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors border ${
                   activeFilter === f.key
                     ? "bg-tealText text-white border-tealText"
-                    : "bg-white text-ink/75 border-blush hover:border-teal hover:text-tealText"
+                    : "bg-white text-ink/75 border-line hover:border-teal hover:text-tealText"
                 }`}
               >
                 {f.label}
@@ -173,7 +173,7 @@ export default function Gallery() {
           </div>
 
           {error && (
-            <p className="text-center text-clay bg-blush/40 rounded-lg py-3 px-4 max-w-md mx-auto">
+            <p className="text-center text-danger bg-line/40 rounded-lg py-3 px-4 max-w-md mx-auto">
               {error}
             </p>
           )}
@@ -182,9 +182,9 @@ export default function Gallery() {
             <div className="grid grid-cols-1  md:grid-cols-2 gap-10">
               {Array.from({ length: 6 }).map((_, i) => (
                 <div key={i} className="animate-pulse">
-                  <div className="aspect-square w-full rounded-2xl bg-sand" />
-                  <div className="h-4 w-2/3 bg-sand rounded mt-4" />
-                  <div className="h-3 w-1/3 bg-sand rounded mt-2" />
+                  <div className="aspect-square w-full rounded-2xl bg-mist" />
+                  <div className="h-4 w-2/3 bg-mist rounded mt-4" />
+                  <div className="h-3 w-1/3 bg-mist rounded mt-2" />
                 </div>
               ))}
             </div>
@@ -226,14 +226,14 @@ export default function Gallery() {
 
                         {priceLabel && (
                           <span
-                            className={`whitespace-nowrap text-sm ${isSold ? "text-ink/75" : "font-semibold text-coralText"}`}
+                            className={`whitespace-nowrap text-sm ${isSold ? "text-ink/75" : "font-semibold text-accent"}`}
                           >
                             {priceLabel}
                           </span>
                         )}
                       </div>
 
-                      <p className="mt-1 text-xs uppercase tracking-wide text-sage font-medium">
+                      <p className="mt-1 text-xs uppercase tracking-wide text-success font-medium">
                         {getDetails(artwork)}
                       </p>
                       <p

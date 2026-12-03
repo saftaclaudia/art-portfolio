@@ -158,7 +158,7 @@ export default function CheckoutPage() {
 
       <p className="text-ink/75 text-center mb-1">
         Items total:{" "}
-        <span className="text-coralText font-semibold">{euro(total)}</span>
+        <span className="text-accent font-semibold">{euro(total)}</span>
       </p>
       <p className="text-sm text-ink/75 text-center mb-10">
         {hasFraming
@@ -178,7 +178,7 @@ export default function CheckoutPage() {
           aria-label="Full name"
           autoComplete="name"
           required
-          className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+          className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
         />
         <input
           name="email"
@@ -189,7 +189,7 @@ export default function CheckoutPage() {
           aria-label="Email"
           autoComplete="email"
           required
-          className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+          className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
         />
         <input
           name="phone"
@@ -200,7 +200,7 @@ export default function CheckoutPage() {
           aria-label="Phone number"
           autoComplete="tel"
           required
-          className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+          className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
         />
         <input
           name="address"
@@ -211,7 +211,7 @@ export default function CheckoutPage() {
           aria-label="Street address"
           autoComplete="street-address"
           required
-          className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+          className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
         />
         <div className="flex gap-4">
           <input
@@ -223,7 +223,7 @@ export default function CheckoutPage() {
             aria-label="City"
             autoComplete="address-level2"
             required
-            className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+            className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
           />
           <input
             name="postalCode"
@@ -234,7 +234,7 @@ export default function CheckoutPage() {
             aria-label="Postal code"
             autoComplete="postal-code"
             required
-            className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+            className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
           />
         </div>
 
@@ -247,7 +247,7 @@ export default function CheckoutPage() {
           aria-label="Country"
           autoComplete="country-name"
           required
-          className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+          className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
         />
         <div>
           <label htmlFor="notes" className="block text-sm text-ink/75 mb-2">
@@ -261,7 +261,7 @@ export default function CheckoutPage() {
             value={form.notes}
             onChange={handleChanges}
             placeholder="Framing, signature, gift message, questions…"
-            className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+            className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
           />
         </div>
 
@@ -276,7 +276,7 @@ export default function CheckoutPage() {
           <p className="text-ink/75 text-sm text-center">{notice}</p>
         )}
         {error && (
-          <p className="text-clay text-sm text-center">
+          <p className="text-danger text-sm text-center">
             Something went wrong. Please try again.
           </p>
         )}

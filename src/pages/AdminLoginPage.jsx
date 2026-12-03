@@ -65,7 +65,7 @@ export default function AdminLoginPage() {
           aria-label="Email"
           autoComplete="username"
           required
-          className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+          className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
         />
         <div className="relative">
           <input
@@ -76,7 +76,7 @@ export default function AdminLoginPage() {
             aria-label="Password"
             autoComplete="current-password"
             required
-            className="w-full rounded-xl border border-blush bg-white px-4 py-3 pr-11 focus:outline-none focus:ring-2 focus:ring-teal/50"
+            className="w-full rounded-xl border border-line bg-white px-4 py-3 pr-11 focus:outline-none focus:ring-2 focus:ring-teal/50"
           />
           <button
             type="button"
@@ -95,7 +95,7 @@ export default function AdminLoginPage() {
         >
           {loading ? "Logging in..." : "Log In"}
         </button>
-        {error && <p className="text-clay text-sm text-center">{error}</p>}
+        {error && <p className="text-danger text-sm text-center">{error}</p>}
       </form>
 
       {!showForgotPassword ? (
@@ -116,7 +116,7 @@ export default function AdminLoginPage() {
             aria-label="Your email"
             autoComplete="email"
             required
-            className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+            className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
           />
           <button
             type="submit"

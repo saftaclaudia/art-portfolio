@@ -38,7 +38,7 @@ Live site: https://claudiapopescuart.com
 
 ### Storefront
 
-- Responsive design with a custom palette matched to the logo: teal for buttons and links, terracotta for handwritten titles and prices, on a warm cream background
+- Responsive design with a modern, warm palette matched to the logo: a white background, warm greys and one soft light-blue turquoise accent for buttons, links, handwritten titles and prices
 - All prices are in euro (€); an artwork without a price shows "Price on request"
 - Gallery with filtering by medium (watercolor / acrylic / digital)
 - Uniform square gallery cards showing title, price, medium, and size; the price adapts to availability (`€50` or `Sold`, and `Prints from €25` when print sales are on)

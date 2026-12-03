@@ -78,7 +78,7 @@ export default function AdminAccountPage() {
       {/* Email (read-only) */}
       <div className="mb-10">
         <h2 className="text-sm font-medium text-ink/75 mb-2">Email</h2>
-        <p className="text-ink bg-sand/50 rounded-xl px-4 py-3">
+        <p className="text-ink bg-mist/50 rounded-xl px-4 py-3">
           {user?.email}
         </p>
       </div>
@@ -93,7 +93,7 @@ export default function AdminAccountPage() {
             onChange={(e) => setDisplayName(e.target.value)}
             placeholder="Your name"
             aria-label="Display name"
-            className="flex-1 rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+            className="flex-1 rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
           />
           <button
             type="submit"
@@ -103,7 +103,7 @@ export default function AdminAccountPage() {
             {savingName ? "Saving" : "Save"}
           </button>
         </div>
-        {nameMessage && <p className="text-sm text-sage mt-2">{nameMessage}</p>}
+        {nameMessage && <p className="text-sm text-success mt-2">{nameMessage}</p>}
       </form>
 
       {/* Change password */}
@@ -120,7 +120,7 @@ export default function AdminAccountPage() {
               placeholder="New password"
               aria-label="New password"
               autoComplete="new-password"
-              className="w-full rounded-xl border border-blush bg-white px-4 py-3 pr-11 focus:outline-none focus:ring-2 focus:ring-teal/50"
+              className="w-full rounded-xl border border-line bg-white px-4 py-3 pr-11 focus:outline-none focus:ring-2 focus:ring-teal/50"
             />
             <button
               type="button"
@@ -140,7 +140,7 @@ export default function AdminAccountPage() {
               placeholder="Confirm new password"
               aria-label="Confirm new password"
               autoComplete="new-password"
-              className="w-full rounded-xl border border-blush bg-white px-4 py-3 pr-11 focus:outline-none focus:ring-2 focus:ring-teal/50"
+              className="w-full rounded-xl border border-line bg-white px-4 py-3 pr-11 focus:outline-none focus:ring-2 focus:ring-teal/50"
             />
             <button
               type="button"
@@ -163,10 +163,10 @@ export default function AdminAccountPage() {
           </button>
         </div>
         {passwordError && (
-          <p className="text-sm text-clay mt-2">{passwordError}</p>
+          <p className="text-sm text-danger mt-2">{passwordError}</p>
         )}
         {passwordMessage && (
-          <p className="text-sm text-sage mt-2">{passwordMessage}</p>
+          <p className="text-sm text-success mt-2">{passwordMessage}</p>
         )}
       </form>
     </div>

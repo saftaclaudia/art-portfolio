@@ -69,7 +69,7 @@ export default function SimilarArtworks({ artworkId, medium }) {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
         {visible.map((a) => (
           <Link key={a.id} to={`/gallery/${a.slug}`} className="group block">
-            <div className="aspect-[4/3] overflow-hidden rounded-xl bg-sand">
+            <div className="aspect-[4/3] overflow-hidden rounded-xl bg-mist">
               <Thumb
                 src={a.image_url}
                 alt={a.title}
@@ -80,7 +80,7 @@ export default function SimilarArtworks({ artworkId, medium }) {
             <h3 className="mt-2 text-sm font-display text-ink group-hover:text-tealText transition-colors">
               {a.title}
             </h3>
-            <p className="text-xs uppercase tracking-wide text-sage">
+            <p className="text-xs uppercase tracking-wide text-success">
               {a.medium}
             </p>
           </Link>

@@ -48,7 +48,7 @@ export default function CartPage() {
             key={item.id}
             className="flex items-center gap-4 bg-white rounded-2xl px-4 shadow-sm"
           >
-            <div className="w-20 h-20 rounded-xl overflow-hidden bg-sand flex-shrink-0">
+            <div className="w-20 h-20 rounded-xl overflow-hidden bg-mist flex-shrink-0">
               <Thumb
                 src={item.image_url}
                 alt={item.title}
@@ -59,12 +59,12 @@ export default function CartPage() {
               <h3 className="font-display font-medium text-ink">
                 {item.title}
               </h3>
-              <p className="text-xs uppercase tracking-wide text-sage font-medium">
+              <p className="text-xs uppercase tracking-wide text-success font-medium">
                 {item.medium}
                 {item.variantLabel ? ` · ${item.variantLabel}` : ""}
               </p>
             </div>
-            <span className="text-coralText font-semibold whitespace-nowrap">
+            <span className="text-accent font-semibold whitespace-nowrap">
               {formatPrice(item.price)}{" "}
               {item.quantity > 1 ? `× ${item.quantity}` : ""}
             </span>
@@ -72,7 +72,7 @@ export default function CartPage() {
             <button
               onClick={() => removeFromCart(item.id)}
               aria-label={`Remove ${item.title} from cart`}
-              className="text-ink/75 hover:text-clay transition-colors"
+              className="text-ink/75 hover:text-danger transition-colors"
             >
               <Trash2 size={18} />
             </button>
@@ -80,9 +80,9 @@ export default function CartPage() {
         ))}
       </div>
 
-      <div className="flex items-center justify-between border-t border-blush pt-6">
+      <div className="flex items-center justify-between border-t border-line pt-6">
         <span className="text-lg font-medium text-ink">Items total</span>
-        <span className="text-2xl font-semibold text-coralText">
+        <span className="text-2xl font-semibold text-accent">
           {euro(total)}
         </span>
       </div>
