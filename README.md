@@ -16,7 +16,7 @@ A personal art portfolio and online shop for original watercolor, acrylic, and d
 - Supabase (PostgreSQL database, auth, file storage, row level security)
 - EmailJS (order and contact notifications)
 - @dnd-kit (drag-and-drop reordering in admin)
-- Deployed on Vercel
+- Deployed on Vercel, with Vercel Web Analytics (visit statistics, no cookies)
 
 ## Screenshots
 
@@ -142,3 +142,5 @@ Images are stored in a public Supabase Storage bucket.
 The site is deployed on Vercel, connected to this repo: every push to `main` triggers an automatic redeploy. SPA routing is handled via `vercel.json` rewrites. Environment variables are set in the Vercel project settings, and changing one requires a redeploy.
 
 The site also rebuilds itself when artworks change, so the sitemap and the link previews stay up to date. A Postgres trigger on the `artworks` table calls a Vercel Deploy Hook (through the `pg_net` extension) when an artwork is added or deleted, or when its slug, title, description, main image or medium changes. Reordering artworks does not trigger a rebuild. The hook URL is kept only in the database function `public.redeploy_site()`, not in this repo; to change it, create a new hook in Vercel (Settings → Git → Deploy Hooks) and update the URL in that function.
+
+The custom domain `claudiapopescuart.com` is managed in Vercel (Settings → Domains). `www` and the old `art-portfolio-smoky.vercel.app` address redirect to it. Visit statistics are in the Vercel project's Analytics tab; `/admin` pages are not counted.
