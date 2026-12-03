@@ -10,7 +10,7 @@ export default function NotFound() {
         <title>Page not found | Art by Claudia</title>
         <meta name="robots" content="noindex" />
       </Helmet>
-      <p className="font-accent text-xl text-coralText mb-1">oops</p>
+      <p className="font-accent text-xl text-accent mb-1">oops</p>
       <h1 className="text-3xl font-display font-medium text-ink mb-4">
         Page not found
       </h1>

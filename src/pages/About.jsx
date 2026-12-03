@@ -12,7 +12,7 @@ function About() {
           content="Meet Claudia, a watercolor and digital artist inspired by travel, nature and color. Learn about her artistic journey"
         />
       </Helmet>
-      <section id="about" className="py-24 px-6 text-ink bg-sand/50">
+      <section id="about" className="py-24 px-6 text-ink bg-mist/50">
         <div className="max-w-3xl mx-auto flex flex-col items-center gap-10 ">
           <m.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -34,7 +34,7 @@ function About() {
             viewport={{ once: true }}
             className="text-center"
           >
-            <p className="font-accent text-xl text-coralText mb-1">about me</p>
+            <p className="font-accent text-xl text-accent mb-1">about me</p>
             <h1 className="text-3xl md:text-4xl font-medium mb-5">About Me</h1>
             <p className="text-ink/75 leading-relaxed mb-4">
               I&apos;m Claudia, a passionate artist inspired by the beauty of

@@ -9,7 +9,7 @@ export default function OrderConfirmedPage() {
         <title>Order received | Art by Claudia</title>
         <meta name="robots" content="noindex" />
       </Helmet>
-      <CheckCircle size={56} className="text-sage mx-auto mb-6" />
+      <CheckCircle size={56} className="text-success mx-auto mb-6" />
       <h1 className="text-3xl font-display font-medium text-ink mb-4">
         Order received!
       </h1>

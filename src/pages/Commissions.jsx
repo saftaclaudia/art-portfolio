@@ -31,7 +31,7 @@ function Commissions() {
       </Helmet>
       <section className="pt-20 pb-16 px-4">
         <div className="max-w-3xl mx-auto text-center">
-          <p className="font-accent text-xl text-coralText mb-1">
+          <p className="font-accent text-xl text-accent mb-1">
             made just for you
           </p>
           <h1 className="text-3xl md:text-4xl font-display font-medium text-ink mb-4">
@@ -46,9 +46,9 @@ function Commissions() {
             {steps.map((step, i) => (
               <li
                 key={step.title}
-                className="rounded-xl border border-blush bg-white p-5"
+                className="rounded-xl border border-line bg-white p-5"
               >
-                <span className="font-accent text-xl text-coralText">
+                <span className="font-accent text-xl text-accent">
                   {i + 1}
                 </span>
                 <h3 className="font-display text-lg text-ink">{step.title}</h3>

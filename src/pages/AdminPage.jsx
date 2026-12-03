@@ -50,7 +50,7 @@ function SortableArtworkCard({ artwork, onDelete }) {
       style={style}
       className="bg-white rounded-2xl shadow-sm overflow-hidden flex flex-col"
     >
-      <div className="relative bg-sand flex items-center justify-center h-64">
+      <div className="relative bg-mist flex items-center justify-center h-64">
         <Thumb
           src={artwork.image_url}
           alt={artwork.title}
@@ -72,7 +72,7 @@ function SortableArtworkCard({ artwork, onDelete }) {
         <h3 className="font-display font-medium text-ink mb-1">
           {artwork.title}
         </h3>
-        <p className="text-xs uppercase tracking-wide text-sage font-medium mb-1">
+        <p className="text-xs uppercase tracking-wide text-success font-medium mb-1">
           {artwork.price ? euro(artwork.price) : "No price"}
           {artwork.dimensions ? ` · ${artwork.dimensions}` : ""}
           {!artwork.in_stock ? " · Sold" : ""}
@@ -84,7 +84,7 @@ function SortableArtworkCard({ artwork, onDelete }) {
           </p>
         )}
 
-        <div className="mt-auto pt-3 flex justify-between items-center border-t border-blush/60">
+        <div className="mt-auto pt-3 flex justify-between items-center border-t border-line/60">
           <Link
             to={`/admin/edit/${artwork.id}`}
             className="text-sm text-ink/75 hover:text-tealText transition-colors"
@@ -93,7 +93,7 @@ function SortableArtworkCard({ artwork, onDelete }) {
           </Link>
           <button
             onClick={() => onDelete(artwork.id, artwork.title)}
-            className="text-sm text-clay hover:text-red-700 transition-colors"
+            className="text-sm text-danger hover:text-red-700 transition-colors"
           >
             Delete
           </button>
@@ -260,7 +260,7 @@ export default function AdminPage() {
 
           <button
             onClick={logout}
-            className="text-ink/75 hover:text-clay transition-colors text-sm"
+            className="text-ink/75 hover:text-danger transition-colors text-sm"
           >
             Log Out
           </button>
@@ -270,7 +270,7 @@ export default function AdminPage() {
       {error && (
         <p
           role="alert"
-          className="mb-6 rounded-lg bg-blush/40 px-4 py-3 text-sm text-clay"
+          className="mb-6 rounded-lg bg-line/40 px-4 py-3 text-sm text-danger"
         >
           {error}
         </p>
@@ -305,7 +305,7 @@ export default function AdminPage() {
 
           return (
             <div key={mediumKey} className="mb-14">
-              <h2 className="text-lg font-display font-medium text-ink mb-5 pb-2 border-b border-blush">
+              <h2 className="text-lg font-display font-medium text-ink mb-5 pb-2 border-b border-line">
                 {MEDIUM_LABELS[mediumKey] || mediumKey} ({group.length})
               </h2>
 

@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply font-body text-ink bg-cream antialiased;
+    @apply font-body text-ink bg-page antialiased;
   }
   h1,
   h2,

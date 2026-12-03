@@ -30,7 +30,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-cream">
+    <div className="min-h-screen flex flex-col bg-page">
       <ScrollToTop />
       <Header />
       <main className="flex-grow">

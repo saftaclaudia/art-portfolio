@@ -42,7 +42,7 @@ export default function ResetPasswordPage() {
         Set a New Password
       </h1>
       {success ? (
-        <p className="text-center text-sage">
+        <p className="text-center text-success">
           Password updated! Opening the admin...
         </p>
       ) : (
@@ -55,7 +55,7 @@ export default function ResetPasswordPage() {
             aria-label="New password"
             autoComplete="new-password"
             required
-            className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+            className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
           />
           <input
             type="password"
@@ -65,7 +65,7 @@ export default function ResetPasswordPage() {
             aria-label="Confirm new password"
             autoComplete="new-password"
             required
-            className="w-full rounded-xl border border-blush bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
+            className="w-full rounded-xl border border-line bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal/50"
           />
           <button
             type="submit"
@@ -74,7 +74,7 @@ export default function ResetPasswordPage() {
           >
             {saving ? "Saving..." : "Update Password"}
           </button>
-          {error && <p className="text-clay text-sm text-center">{error}</p>}
+          {error && <p className="text-danger text-sm text-center">{error}</p>}
         </form>
       )}
     </div>

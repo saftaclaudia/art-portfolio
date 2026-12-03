@@ -220,7 +220,7 @@ export default function ProductPage() {
   if (loading || (artwork && frameRatio === null)) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-20 animate-pulse">
-        <div className="aspect-[4/3] w-full max-w-xl mx-auto rounded-2xl bg-sand" />
+        <div className="aspect-[4/3] w-full max-w-xl mx-auto rounded-2xl bg-mist" />
       </div>
     );
   }
@@ -379,7 +379,7 @@ export default function ProductPage() {
                 allows but at most 60% (70% on desktop) of the screen height */}
             <div
               style={{ "--ratio": frameRatio }}
-              className="relative mx-auto aspect-[var(--ratio)] w-[min(100%,calc(60vh*var(--ratio)))] md:w-[min(100%,calc(70vh*var(--ratio)))] bg-sand rounded-2xl overflow-hidden p-3 md:p-4"
+              className="relative mx-auto aspect-[var(--ratio)] w-[min(100%,calc(60vh*var(--ratio)))] md:w-[min(100%,calc(70vh*var(--ratio)))] bg-mist rounded-2xl overflow-hidden p-3 md:p-4"
             >
               <button
                 type="button"
@@ -444,7 +444,7 @@ export default function ProductPage() {
 
           <div className="min-w-0 text-left md:sticky md:top-28">
             {/* 1. Context line */}
-            <p className="mb-3 text-xs font-medium uppercase tracking-wide text-sage">
+            <p className="mb-3 text-xs font-medium uppercase tracking-wide text-success">
               {details}
             </p>
 
@@ -456,7 +456,7 @@ export default function ProductPage() {
             {/* 3. Price */}
             {selectedOption && (
               <p className="mb-6 flex items-baseline gap-2">
-                <span className="text-3xl font-display font-semibold text-coralText">
+                <span className="text-3xl font-display font-semibold text-accent">
                   {formatPrice(selectedOption.price)}
                 </span>
                 <span className="text-sm text-ink/75">{priceNote}</span>
@@ -497,7 +497,7 @@ export default function ProductPage() {
 
             {/* 5. Purchase zone */}
             {options.length > 0 && (
-              <div className="border-t border-blush pt-8">
+              <div className="border-t border-line pt-8">
                 {options.length > 1 ? (
                   <fieldset className="mb-6 min-w-0">
                     <legend className="mb-3 text-sm font-medium text-ink">
@@ -511,7 +511,7 @@ export default function ProductPage() {
                           className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 cursor-pointer transition-colors ${
                             selectedKey === option.key
                               ? "border-teal bg-teal/10"
-                              : "border-blush bg-white hover:border-teal/50"
+                              : "border-line bg-white hover:border-teal/50"
                           }`}
                         >
                           <span className="flex items-center gap-3">
@@ -526,7 +526,7 @@ export default function ProductPage() {
                               {option.label}
                             </span>
                           </span>
-                          <span className="text-coralText font-semibold whitespace-nowrap">
+                          <span className="text-accent font-semibold whitespace-nowrap">
                             {formatPrice(option.price)}
                           </span>
                         </label>
@@ -534,8 +534,8 @@ export default function ProductPage() {
                     </div>
                   </fieldset>
                 ) : (
-                  <div className="mb-6 rounded-xl border border-blush bg-white px-4 py-3">
-                    <p className="mb-1 text-xs font-medium uppercase tracking-wide text-sage">
+                  <div className="mb-6 rounded-xl border border-line bg-white px-4 py-3">
+                    <p className="mb-1 text-xs font-medium uppercase tracking-wide text-success">
                       What you get
                     </p>
                     <p className="font-medium text-ink/80">
@@ -558,7 +558,7 @@ export default function ProductPage() {
                 )}
 
                 {isPhysical && (
-                  <label className="mb-6 flex items-start gap-3 rounded-xl border border-blush bg-white px-4 py-3 cursor-pointer hover:border-teal/50 transition-colors">
+                  <label className="mb-6 flex items-start gap-3 rounded-xl border border-line bg-white px-4 py-3 cursor-pointer hover:border-teal/50 transition-colors">
                     <input
                       type="checkbox"
                       checked={framed}
@@ -580,7 +580,7 @@ export default function ProductPage() {
                 {selectedOption?.key !== "original" && (
                   <div className="mb-4 flex items-center gap-3">
                     <span className="text-sm text-ink/75">Quantity</span>
-                    <div className="flex items-center border border-blush rounded-full overflow-hidden">
+                    <div className="flex items-center border border-line rounded-full overflow-hidden">
                       <button
                         type="button"
                         onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -621,7 +621,7 @@ export default function ProductPage() {
 
                 <div
                   aria-live="polite"
-                  className="mt-2 min-h-[1.25rem] text-sm text-sage"
+                  className="mt-2 min-h-[1.25rem] text-sm text-success"
                 >
                   {feedback}
                 </div>
