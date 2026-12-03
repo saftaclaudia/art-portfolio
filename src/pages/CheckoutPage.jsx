@@ -89,7 +89,7 @@ export default function CheckoutPage() {
       notes,
     ].join("\n");
 
-    // For the buyer: the confirmation email (EmailJS auto-reply template)
+    // For the buyer: the confirmation email (second EmailJS template)
     const orderSummary = [
       "YOUR ORDER",
       orderLines,
