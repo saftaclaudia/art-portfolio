@@ -4,7 +4,7 @@ A personal art portfolio and online shop for original watercolor, acrylic, and d
 
 ## 🌐 Live Demo
 
-[art-portfolio-smoky.vercel.app](https://art-portfolio-smoky.vercel.app)
+[claudiapopescuart.com](https://claudiapopescuart.com)
 
 ## 🚀 Tech Stack
 
@@ -28,7 +28,7 @@ A personal art portfolio and online shop for original watercolor, acrylic, and d
 | :---------------------------------------------------------------------: | :----------------------------------------------------: |
 | ![Product page with details and options](docs/screenshots/product.webp) | ![Cart with order summary](docs/screenshots/cart.webp) |
 
-Live site: https://art-portfolio-smoky.vercel.app
+Live site: https://claudiapopescuart.com
 
 ## ✨ Features
 
