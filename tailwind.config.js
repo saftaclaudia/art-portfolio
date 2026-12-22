@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./src/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
@@ -28,9 +28,10 @@ export default {
         ink: "#2B2724",
       },
       fontFamily: {
-        display: ["Fraunces", "serif"],
-        body: ["Inter", "sans-serif"],
-        accent: ["Caveat", "cursive"],
+        // Loaded with next/font in src/app/layout.jsx
+        display: ["var(--font-fraunces)", "serif"],
+        body: ["var(--font-inter)", "sans-serif"],
+        accent: ["var(--font-caveat)", "cursive"],
       },
     },
   },
