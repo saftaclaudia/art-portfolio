@@ -1,9 +1,10 @@
+"use client";
 import { m } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { supabase } from "../supabaseClient";
-import { Helmet } from "react-helmet-async";
+
 import { SELL_PRINTS } from "../config";
 import { euro, formatPrice } from "../utils/price";
 import Thumb from "./Thumb";
@@ -133,20 +134,10 @@ export default function Gallery() {
 
   return (
     <>
-      <Helmet>
-        <title>Gallery | Art by Claudia</title>
-        <meta
-          name="description"
-          content="Browse original watercolor, acrylic, and digital artworks - filterable by medium, with pricing"
-        />
-      </Helmet>
-
       <section id="gallery" className="bg-page px-4 py-20 sm:px-8">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-4">
-            <p className="font-accent text-xl text-accent mb-1">
-              my artworks
-            </p>
+            <p className="font-accent text-xl text-accent mb-1">my artworks</p>
             <h1 className="text-3xl md:text-4xl font-display font-medium text-ink">
               Gallery
             </h1>
@@ -217,7 +208,7 @@ export default function Gallery() {
                       <div className="flex items-baseline justify-between gap-3">
                         <h2 className="text-lg font-display font-medium text-ink">
                           <Link
-                            to={`/gallery/${artwork.slug}`}
+                            href={`/gallery/${artwork.slug}`}
                             className="after:absolute after:inset-0 after:content-[''] group-hover:text-tealText transition-colors focus:outline-none"
                           >
                             {artwork.title}

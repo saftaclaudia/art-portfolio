@@ -8,11 +8,10 @@ A personal art portfolio and online shop for original watercolor, acrylic, and d
 
 ## 🚀 Tech Stack
 
-- React + Vite
+- Next.js (App Router) + React
 - Tailwind CSS
 - Framer Motion
-- React Router (with route-level code splitting via `React.lazy` and `Suspense`)
-- React Helmet Async (per-page SEO meta tags)
+- Per-page SEO and link-preview tags built on the server with the Next.js Metadata API
 - Supabase (PostgreSQL database, auth, file storage, row level security)
 - EmailJS (order and contact notifications)
 - @dnd-kit (drag-and-drop reordering in admin)
@@ -78,13 +77,14 @@ Live site: https://claudiapopescuart.com
 
 ```
 src/
-├── components/   Gallery, ProductInfo, SimilarArtworks, ArtworkPager, ProtectedRoute, ScrollToTop…
-├── pages/        ProductPage, CartPage, CheckoutPage, OrderConfirmedPage, About, Commissions, Contact, Admin* pages…
+├── app/          Next.js routes: one page.jsx per address, layout.jsx, sitemap.js, robots.js
+├── views/        ProductPage, CartPage, CheckoutPage, OrderConfirmedPage, About, Commissions, Contact, Admin* pages…
+├── components/   Header, Footer, Gallery, ProductInfo, SimilarArtworks, ArtworkPager, ProtectedRoute…
+├── lib/          metadata.js (title, description and link-preview tags for each page)
 ├── context/      Cart and Auth providers, with custom hooks (useCart, useAuth)
 ├── utils/        price.js (euro formatting), images.js and thumbnails.js (small gallery images)
 ├── config.js     Shop feature flags and site URL
 └── supabaseClient.js
-scripts/          Build-time sitemap and link-preview generation
 ```
 
 ## 🛠️ Getting Started
@@ -98,18 +98,20 @@ npm install
 **2. Create a `.env` file in the project root**
 
 ```
-VITE_SUPABASE_URL=...
-VITE_SUPABASE_ANON_KEY=...
-VITE_EMAILJS_SERVICE_ID=...
-VITE_EMAILJS_TEMPLATE_ID=...
-VITE_EMAILJS_REPLY_TEMPLATE_ID=...
-VITE_EMAILJS_PUBLIC_KEY=...
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=...
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=...
+NEXT_PUBLIC_EMAILJS_REPLY_TEMPLATE_ID=...
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=...
 ```
+
+The older `VITE_*` names from the Vite version of the site are still accepted for now (`next.config.mjs` copies them).
 
 The free EmailJS plan allows two templates, so both are generic and the site writes the text (`src/utils/email.js`):
 
-- `VITE_EMAILJS_TEMPLATE_ID`: the email to the artist, for contact messages and orders. Subject `{{subject}}`, content `{{message}}`, Reply-To `{{email}}`.
-- `VITE_EMAILJS_REPLY_TEMPLATE_ID`: the email to the visitor (order confirmation, or a "thanks for your message" with a copy of it), sent by the site right after the first one. To Email `{{email}}`, subject `{{reply_subject}}`, content `{{reply_message}}` (in an element with `white-space: pre-line`, so line breaks show). Keep EmailJS's own Auto-Reply switched off: it sent this email with an empty body.
+- `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`: the email to the artist, for contact messages and orders. Subject `{{subject}}`, content `{{message}}`, Reply-To `{{email}}`.
+- `NEXT_PUBLIC_EMAILJS_REPLY_TEMPLATE_ID`: the email to the visitor (order confirmation, or a "thanks for your message" with a copy of it), sent by the site right after the first one. To Email `{{email}}`, subject `{{reply_subject}}`, content `{{reply_message}}` (in an element with `white-space: pre-line`, so line breaks show). Keep EmailJS's own Auto-Reply switched off: it sent this email with an empty body.
 
 `{{name}}`, `{{email}}`, `{{inquiry_type}}` (contact) and `{{order_summary}}` (orders) are sent too.
 
@@ -140,14 +142,14 @@ Images are stored in a public Supabase Storage bucket.
 
 - Orders are placed by email request, with no online payment. Shipping and framing costs are confirmed manually by email before payment, so they are not included in the cart total.
 - Cart prices are stored in the browser. A payment-enabled version would recompute prices on the server at checkout.
-- `sitemap.xml` is generated at build time (`scripts/generate-sitemap.js`) with one entry per artwork. If Supabase can't be reached during the build, the static `public/sitemap.xml` (fixed pages only) is used instead.
-- Link previews (Facebook, WhatsApp, etc.) don't run JavaScript, so `scripts/prerender-meta.js` writes a copy of the page for Gallery, About, Commissions, Contact and every artwork at build time, with that page's title, description and image in the HTML. Vercel serves them through `cleanUrls` in `vercel.json`. A new artwork shows the home page preview until the automatic rebuild (see Deployment) has finished, about a minute.
-- Structured data is injected by JavaScript in the browser (the site is a client-rendered single-page app), so search engines may not always use it for rich results. Server-side rendering or pre-rendering would make it reliable.
+- `sitemap.xml` (`src/app/sitemap.js`) lists the fixed pages and one entry per artwork. It is rebuilt at most once an hour, so a new artwork can take up to an hour to appear in it. If Supabase can't be reached, only the fixed pages are listed.
+- Link previews (Facebook, WhatsApp, etc.) don't run JavaScript, so each artwork's title, description and image are put in the HTML by the server (`generateMetadata` in `src/app/gallery/[slug]/page.jsx`), read from Supabase on each request.
+- The artwork page itself, and its structured data, are still loaded in the browser after the page opens, so search engines may not always use the structured data for rich results. Loading the artwork on the server would make it reliable.
 
 ## 🚀 Deployment
 
-The site is deployed on Vercel, connected to this repo: every push to `main` triggers an automatic redeploy. SPA routing is handled via `vercel.json` rewrites. Environment variables are set in the Vercel project settings, and changing one requires a redeploy.
+The site is deployed on Vercel, connected to this repo: every push to `main` triggers an automatic redeploy. Environment variables are set in the Vercel project settings, and changing one requires a redeploy.
 
-The site also rebuilds itself when artworks change, so the sitemap and the link previews stay up to date. A Postgres trigger on the `artworks` table calls a Vercel Deploy Hook (through the `pg_net` extension) when an artwork is added or deleted, or when its slug, title, description, main image or medium changes. Reordering artworks does not trigger a rebuild. The hook URL is kept only in the database function `public.redeploy_site()`, not in this repo; to change it, create a new hook in Vercel (Settings → Git → Deploy Hooks) and update the URL in that function.
+From the Vite version, a Postgres trigger on the `artworks` table still calls a Vercel Deploy Hook (through the `pg_net` extension) when an artwork is added or deleted, or when its slug, title, description, main image or medium changes. Reordering artworks does not trigger a rebuild. The hook URL is kept only in the database function `public.redeploy_site()`, not in this repo; to change it, create a new hook in Vercel (Settings → Git → Deploy Hooks) and update the URL in that function. With Next.js the rebuild is no longer needed (link previews are made on each request and the sitemap refreshes every hour), so the trigger and the hook can be removed.
 
 The custom domain `claudiapopescuart.com` is managed in Vercel (Settings → Domains). `www` and the old `art-portfolio-smoky.vercel.app` address redirect to it. Visit statistics are in the Vercel project's Analytics tab; `/admin` pages are not counted.

@@ -1,5 +1,8 @@
+"use client";
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 import { Menu, X, ShoppingBag } from "lucide-react";
 import { m, AnimatePresence } from "framer-motion";
 import { useCart } from "../context/useCart";
@@ -17,41 +20,39 @@ function Header() {
   const { items } = useCart();
   const [isOpen, setIsOpen] = useState(false);
 
-  const linkClass = ({ isActive }) =>
-    `hover:text-tealText transition-colors ${isActive ? "text-tealText" : "text-ink/80"}`;
+  const pathname = usePathname();
+  const isActive = (to) =>
+    to === "/" ? pathname === "/" : pathname.startsWith(to);
+  const linkClass = (to) =>
+    `hover:text-tealText transition-colors ${isActive(to) ? "text-tealText" : "text-ink/80"}`;
 
   return (
     <header className=" sticky top-0 z-50 flex justify-between items-center px-6 md:px-10 py-4 border-b border-line/60 bg-page/85 backdrop-blur-md">
-      <NavLink
-        to="/"
+      <Link
+        href="/"
         className="flex items-center gap-2 font-accent text-2xl md:text-3xl text-ink hover:text-tealText transition-colors"
       >
         <img
-          src={logo}
+          src={logo.src}
           alt=""
           width="68"
           height="48"
           className="h-12 w-auto md:h-14"
         />
         Art by Claudia
-      </NavLink>
+      </Link>
       {/* Desktop nav */}
       <nav className="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
         {navItems.map((item) => (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            end={item.to === "/"}
-            className={linkClass}
-          >
+          <Link key={item.to} href={item.to} className={linkClass(item.to)}>
             {item.label}
-          </NavLink>
+          </Link>
         ))}
       </nav>
 
       {/* Cart icon */}
       <Link
-        to="/cart"
+        href="/cart"
         aria-label="Cart"
         className="relative text-tealText hover:text-tealDark transition-colors"
       >
@@ -83,15 +84,14 @@ function Header() {
             className="absolute top-full left-0 w-full bg-page border-b border-line/60 shadow-sm p-6 flex flex-col space-y-5 text-ink md:hidden z-50"
           >
             {navItems.map((item) => (
-              <NavLink
+              <Link
                 key={item.to}
-                to={item.to}
-                end={item.to === "/"}
+                href={item.to}
                 onClick={() => setIsOpen(false)}
-                className={linkClass}
+                className={linkClass(item.to)}
               >
                 {item.label}
-              </NavLink>
+              </Link>
             ))}
           </m.div>
         )}

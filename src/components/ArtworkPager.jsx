@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export default function ArtworkPager({ artworkId }) {
@@ -41,7 +41,7 @@ export default function ArtworkPager({ artworkId }) {
   return (
     <nav aria-label="Browse artworks" className="flex items-center gap-4">
       <Link
-        to={`/gallery/${prev.slug}`}
+        href={`/gallery/${prev.slug}`}
         aria-label={`Previous artwork: ${prev.title}`}
         title={prev.title}
         className={linkClass}
@@ -50,7 +50,7 @@ export default function ArtworkPager({ artworkId }) {
         <span className="hidden sm:inline">Previous</span>
       </Link>
       <Link
-        to={`/gallery/${next.slug}`}
+        href={`/gallery/${next.slug}`}
         aria-label={`Next artwork: ${next.title}`}
         title={next.title}
         className={linkClass}

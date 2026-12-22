@@ -3,9 +3,9 @@ import { SITE_URL } from "../config";
 
 // The free EmailJS plan allows 2 templates, so both are generic and the
 // site writes the text:
-// 1. VITE_EMAILJS_TEMPLATE_ID: the email to Claudia (contact messages and
+// 1. NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: the email to Claudia (contact messages and
 //    orders). Uses {{subject}} and {{message}}; Reply-To is {{email}}.
-// 2. VITE_EMAILJS_REPLY_TEMPLATE_ID: the email to the visitor (order
+// 2. NEXT_PUBLIC_EMAILJS_REPLY_TEMPLATE_ID: the email to the visitor (order
 //    confirmation, or "thanks for your message"). Sent to {{email}}, uses
 //    {{reply_subject}} and {{reply_message}}.
 // {{name}}, {{email}} and any extra fields are sent too.
@@ -23,8 +23,8 @@ const SIGNATURE = [
   SITE_URL.replace(/^https?:\/\//, ""),
 ];
 
-const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
 // Resolves once the email to Claudia is sent. The visitor's confirmation is
 // sent after it; if only that one fails, the message still reached Claudia,
@@ -50,7 +50,7 @@ export async function sendEmail({
 
   await emailjs.send(
     SERVICE_ID,
-    import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+    process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
     params,
     PUBLIC_KEY,
   );
@@ -58,7 +58,7 @@ export async function sendEmail({
   try {
     await emailjs.send(
       SERVICE_ID,
-      import.meta.env.VITE_EMAILJS_REPLY_TEMPLATE_ID,
+      process.env.NEXT_PUBLIC_EMAILJS_REPLY_TEMPLATE_ID,
       params,
       PUBLIC_KEY,
     );
