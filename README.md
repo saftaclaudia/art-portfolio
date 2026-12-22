@@ -106,8 +106,6 @@ NEXT_PUBLIC_EMAILJS_REPLY_TEMPLATE_ID=...
 NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=...
 ```
 
-The older `VITE_*` names from the Vite version of the site are still accepted for now (`next.config.mjs` copies them).
-
 The free EmailJS plan allows two templates, so both are generic and the site writes the text (`src/utils/email.js`):
 
 - `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`: the email to the artist, for contact messages and orders. Subject `{{subject}}`, content `{{message}}`, Reply-To `{{email}}`.
@@ -150,6 +148,6 @@ Images are stored in a public Supabase Storage bucket.
 
 The site is deployed on Vercel, connected to this repo: every push to `main` triggers an automatic redeploy. Environment variables are set in the Vercel project settings, and changing one requires a redeploy.
 
-From the Vite version, a Postgres trigger on the `artworks` table still calls a Vercel Deploy Hook (through the `pg_net` extension) when an artwork is added or deleted, or when its slug, title, description, main image or medium changes. Reordering artworks does not trigger a rebuild. The hook URL is kept only in the database function `public.redeploy_site()`, not in this repo; to change it, create a new hook in Vercel (Settings → Git → Deploy Hooks) and update the URL in that function. With Next.js the rebuild is no longer needed (link previews are made on each request and the sitemap refreshes every hour), so the trigger and the hook can be removed.
+Link previews are built on each request and the sitemap refreshes every hour, so adding or changing an artwork needs no redeploy.
 
 The custom domain `claudiapopescuart.com` is managed in Vercel (Settings → Domains). `www` and the old `art-portfolio-smoky.vercel.app` address redirect to it. Visit statistics are in the Vercel project's Analytics tab; `/admin` pages are not counted.
